@@ -192,7 +192,9 @@ async function scanCollectionIndex(slug) {
     const previewPath = join(previewDir, previewFile);
     const poster = urlPath('collections', slug, 'index', n);
 
-    if (existsSync(previewPath)) {
+    // Compressed copies shipped with the deploy live in public/m/ (see vercel.json rewrites)
+    const shippedPreview = join(ROOT, 'public', 'm', 'collections', slug, 'previews', previewFile);
+    if (existsSync(previewPath) || existsSync(shippedPreview)) {
       items.push({
         type: 'video',
         src: urlPath('collections', slug, 'previews', previewFile),

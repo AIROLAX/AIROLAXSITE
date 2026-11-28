@@ -5,3 +5,6 @@
 *.glb filter=lfs diff=lfs merge=lfs -text
 # Small gallery hover clips — must ship inside Vercel deploy (not LFS stubs)
 public/collections/ai-content/previews/** -filter -diff -merge
+
+# Compressed web copies: real files in the deploy, never LFS pointers
+public/m/** -filter -diff -merge

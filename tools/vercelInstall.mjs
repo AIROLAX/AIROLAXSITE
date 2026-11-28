@@ -1,5 +1,5 @@
 /**
- * Vercel install: pull Git LFS media when available, then npm install.
+ * Vercel install: npm install (videos ship compressed in public/m/, not via LFS).
  */
 import { spawnSync } from 'child_process';
 
@@ -8,14 +8,8 @@ function run(cmd, args) {
   return r.status ?? 1;
 }
 
-console.log('→ git lfs install (if available)');
-run('git', ['lfs', 'install']);
-
-console.log('→ git lfs pull');
-const lfsStatus = run('git', ['lfs', 'pull']);
-if (lfsStatus !== 0) {
-  console.warn('⚠ git lfs pull failed — heavy videos will use origin proxy (vercel.json rewrites)');
-}
+// Videos ship as compressed copies in public/m/ (served via vercel.json rewrites).
+// Skipping `git lfs pull` keeps builds fast and off the GitHub LFS bandwidth quota.
 
 console.log('→ npm install');
 const npmStatus = run('npm', ['install']);
